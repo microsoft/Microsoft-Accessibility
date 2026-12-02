@@ -33,7 +33,7 @@ def test_workflow_runs_only_resource_commands_without_model_authentication():
     job = workflow["jobs"]["validate"]
     assert job["strategy"]["matrix"]["python-version"] == ["3.12", "3.14"]
     steps = job["steps"]
-    assert steps[0]["uses"] == "actions/checkout@v4"
+    assert steps[0]["uses"] == "actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
     assert steps[0]["with"]["persist-credentials"] == "false"
     assert all("working-directory" not in step for step in steps)
     commands = [step["run"] for step in steps if "run" in step]
